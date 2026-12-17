@@ -1,0 +1,26 @@
+# Deliberately invalid configuration used by demonstration scenario E.
+# `argus config validate --config examples/bad-config.toml` exits with status 2
+# and lists every problem it can find.
+
+[general]
+database_path = "bad.db"
+retention_days = 0
+
+[monitoring]
+interval_seconds = 0
+enabled_collectors = ["cpu", "bogus"]
+
+[[rules]]
+name = "Disk full"
+metric = "disk_percent"
+operator = ">"
+warning = 95
+critical = 90
+target = "/"
+
+[[rules]]
+name = "Broken rule"
+metric = "cpu_percent"
+operator = "~"
+warning = 10
+critical = 20

@@ -1,0 +1,59 @@
+# ARGUS example configuration.
+# Relative paths (such as the database below) resolve against this file's directory.
+
+[general]
+database_path = "argus.db"
+log_level = "INFO"
+retention_days = 7
+incident_retention_days = 90
+
+[monitoring]
+interval_seconds = 5
+enabled_collectors = ["cpu", "memory", "disk", "network", "sensors", "processes"]
+top_process_count = 5
+unresponsive_after_seconds = 10
+
+[collectors.processes]
+include_command_line = false
+
+[[rules]]
+name = "High CPU"
+metric = "cpu_percent"
+operator = ">"
+warning = 85
+critical = 95
+sustained = 3
+recovery_samples = 3
+cooldown_seconds = 300
+
+[[rules]]
+name = "High memory"
+metric = "memory_percent"
+operator = ">"
+warning = 85
+critical = 95
+sustained = 3
+recovery_samples = 3
+cooldown_seconds = 300
+
+[[rules]]
+name = "Root filesystem nearly full"
+metric = "disk_percent"
+operator = ">"
+warning = 90
+critical = 95
+target = "/"
+sustained = 2
+recovery_samples = 3
+cooldown_seconds = 600
+
+[[rules]]
+name = "Disk write throughput"
+metric = "disk_write_mbps"
+operator = ">"
+warning = 200
+critical = 500
+target = "/"
+sustained = 3
+recovery_samples = 3
+cooldown_seconds = 600
